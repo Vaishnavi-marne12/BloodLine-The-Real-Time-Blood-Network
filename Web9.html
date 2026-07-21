@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloodline | Campus & Community Hub</title>
+    <!-- Google Fonts -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary-red: #e63946;
+            --dark-red: #9d0208;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --dark-gray: #be5f07;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--light-gray); color: var(--dark-gray); line-height: 1.6; }
+        
+        /* Navigation */
+        nav { background: var(--white); padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .logo { font-size: 1.8rem; font-weight: 700; color: var(--primary-red); }
+        .nav-links { list-style: none; display: flex; }
+        .nav-links li { margin-left: 2rem; }
+        .nav-links a { text-decoration: none; color: var(--dark-gray); font-weight: 500; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary-red); }
+
+        /* Hero Section */
+        .hero { height: 80vh; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://unsplash.com'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--white); }
+        .hero-content h1 { font-size: 3.5rem; margin-bottom: 1rem; }
+        .cta-btn { background: var(--primary-red); color: var(--white); padding: 12px 30px; text-decoration: none; border-radius: 30px; font-weight: 600; font-size: 1.1rem; transition: 0.3s; border: none; cursor: pointer; }
+        .cta-btn:hover { background: var(--dark-red); transform: scale(1.05); }
+
+        /* Registration Steps Section */
+        .steps-section { padding: 80px 10%; text-align: center; background: var(--white); }
+        .section-title { font-size: 2.5rem; margin-bottom: 50px; color: var(--dark-red); }
+        .steps-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .step-card { padding: 30px; border-radius: 15px; background: var(--light-gray); transition: 0.3s; border-bottom: 5px solid var(--primary-red); }
+        .step-card:hover { transform: translateY(-10px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .step-num { font-size: 2.5rem; font-weight: 700; color: rgba(230, 57, 70, 0.2); margin-bottom: 10px; }
+        .step-card h3 { margin-bottom: 15px; color: var(--dark-gray); }
+
+        /* Registration Form */
+        .form-section { padding: 80px 10%; background: var(--light-gray); }
+        .registration-box { max-width: 700px; margin: 0 auto; background: var(--white); padding: 40px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 500; }
+        input, select, textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; }
+        
+        /* Interactive Elements */
+        .success-msg { display: none; background: #d4edda; color: #ad7e10; padding: 15px; border-radius: 8px; margin-top: 20px; text-align: center; }
+
+        footer { background: var(--dark-gray); color: var(--white); padding: 40px 10%; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <nav>
+        <div class="logo">BloodLine ❤️</div>
+        
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Save a Life, Right from Campus</h1>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem;">Connecting students and local community for a healthier tomorrow.</p>
+            <a href="Web2.html" class="cta-btn">Online platform for safe records</a>
+
+        </div>
+    </section>
+
+    <!-- Registration Steps Topic -->
+    <section class="steps-section" id="steps">
+        <h2 class="section-title">Registration Journey</h2>
+        <div class="steps-container">
+            <div class="step-card">
+                <div class="step-num">01</div>
+                <h3>Online Sign-up</h3>
+                <p>Fill in your basic details and medical history on our secure platform.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">02</div>
+                <h3>Quick Eligibility</h3>
+                <p>Verify your donor status based on age, weight, and health guidelines.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">03</div>
+                <h3>Book a Slot</h3>
+                <p>Choose a convenient time at our next on-campus blood donation camp.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">04</div>
+                <h3>Donate & Save</h3>
+                <p>Visit the booth, donate, and get your digital "Hero" certificate.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Registration Form -->
+    <section class="form-section" id="register">
+        <div class="registration-box">
+            <h2 style="text-align: center; margin-bottom: 30px;">Donor Registration Form</h2>
+            <form id="donorForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Enter your name" required>
+                </div>
+                <div style="display: flex; gap: 20px;">
+                    <div class="form-group" style="flex: 1;">
+                        <label>Blood Group</label>
+                        <select required>
+                            <option value="">Select Group</option>
+                            <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                            <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label>Student ID / Phone</label>
+                        <input type="text" placeholder="Contact Info" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Last Donation Date</label>
+                    <input type="date">
+                </div>
+                <button type="submit" class="cta-btn" style="width: 100%;">Complete Registration</button>
+            </form>
+            <div id="successMsg" class="success-msg">
+                🎉 Thank you! Your registration is complete. You'll receive an alert for the next campus camp.
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Bloodline Campus Hub. Built for College Social Responsibility.</p>
+    </footer>
+
+    <!-- Interactive Script -->
+    <script>
+        document.getElementById('donorForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            this.style.display = 'none'; // Hide form
+            document.getElementById('successMsg').style.display = 'block'; // Show success
+            
+            // Add a smooth scroll back to the message
+            window.scrollTo({
+                top: document.getElementById('register').offsetTop,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+
+</body>
+</html>

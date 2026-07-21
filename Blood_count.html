@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloodline | Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        /* --- FIXED BOTTOM NAV --- */
+        #bottomNav {
+            position: fixed;
+            bottom: 0; left: 0; width: 100%;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid #e2e8f0;
+            display: none; 
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .btn-back {
+            background: #d63031; color: white; padding: 12px 30px; border-radius: 50px;
+            border: none; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700;
+            cursor: pointer; transition: 0.3s; box-shadow: 0 4px 12px rgba(214, 48, 49, 0.2);
+        }
+        .btn-back:hover { background: #b30000; transform: translateY(-2px); }
+
+        /* --- PAGE 1: LANDING --- */
+        #page1 { font-family: 'Inter', sans-serif; min-height: 100vh; background-color: #000; position: relative; display: flex; flex-direction: column; }
+        .bg-image { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.3)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRu638kRilLy5ZzubT0rfCoev64Ww-ceSfXyA&s'); background-size: cover; background-position: center; z-index: 1; }
+        .content-wrap-p1 { position: relative; z-index: 10; display: flex; flex-direction: column; min-height: 100vh; }
+        .navbar-p1 { padding: 30px 50px; display: flex; align-items: center; }
+        .logo-icon-p1 { width: 45px; height: 45px; background-color: #d63031; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 800; font-size: 24px; }
+        .brand-name-p1 { color: white; font-size: 26px; font-weight: 700; margin-left: 15px; letter-spacing: 2px; text-transform: uppercase; }
+        .glass-card { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(12px); padding: 60px; border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.2); text-align: center; max-width: 700px; margin: auto; }
+
+        /* --- PAGE 2: DASHBOARD --- */
+        #page2 {
+            display: none;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            padding: 20px 20px 100px 20px;
+            background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 245, 245, 0.9)), url('https://thumbs.dreamstime.com/b/abstract-medical-background-flat-icons-symbols-concepts-ideas-healthcare-technology-innovation-medicine-health-142709007.jpg?w=992');
+            background-size: cover; background-position: center; background-attachment: fixed;
+        }
+        .navbar-p2 { display: flex; justify-content: space-between; align-items: center; padding: 15px 30px; margin-bottom: 40px; }
+        .logo-section-p2 { display: flex; align-items: center; gap: 12px; }
+        .logo-icon-p2 { width: 38px; height: 38px; background-color: #d63031; border-radius: 10px; color: white; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+        
+        .call-section {
+            display: flex; align-items: center; gap: 10px; background: #ffffff; padding: 12px 24px;
+            border-radius: 50px; border: 2px solid #d63031; text-decoration: none; color: #d63031; font-weight: 700;
+            transition: 0.3s;
+        }
+        .call-section:hover { background: #fff5f5; transform: scale(1.05); }
+
+        .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; }
+        .option-card { background: rgba(255, 255, 255, 0.95); padding: 30px 20px; border-radius: 20px; border: 1px solid #e2e8f0; text-align: center; font-weight: 700; cursor: pointer; transition: 0.3s; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); }
+        .option-card:hover { transform: translateY(-5px); border-color: #d63031; color: #b30000; }
+        .mod-num { font-size: 11px; color: #d63031; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- PAGE 3: REGISTRATION --- */
+        #page3 {
+            display: none; font-family: 'Plus Jakarta Sans', sans-serif; min-height: 100vh; padding-bottom: 100px;
+            background-color: #f8fafc; background-image: radial-gradient(#e2e8f0 1px, transparent 1px); background-size: 30px 30px;
+        }
+        .registration-card { background: #ffffff; padding: 45px; border-radius: 24px; border: 1px solid #e2e8f0; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05); width: 100%; max-width: 550px; margin: 40px auto; }
+        .form-group { margin-bottom: 20px; text-align: left; }
+        label { display: block; font-size: 14px; margin-bottom: 8px; font-weight: 600; color: #475569; }
+        input, select, textarea { width: 100%; padding: 12px 16px; background: #f1f5f9; border: 2px solid transparent; border-radius: 12px; }
+        .submit-btn { width: 100%; background: #e11d48; color: white; padding: 16px; border: none; border-radius: 12px; font-weight: 600; cursor: pointer; }
+
+        .fade-in { animation: fadeIn 0.4s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div id="page1">
+        <div class="bg-image"></div>
+        <div class="content-wrap-p1">
+            <nav class="navbar-p1"><div class="logo-icon-p1">B</div><span class="brand-name-p1">BLOODLINE</span></nav>
+            <div class="glass-card">
+                <h2 style="color:white; font-size:40px; margin-bottom:20px;">BLOOD BANK MANAGEMENT SYSTEM</h2>
+                <p style="color:white; margin-bottom:40px;">A real-time connection network bridging the gap between donors, hospitals, and lives.</p>
+                <button class="btn-back" style="padding:16px 50px; font-size:18px;" onclick="navigateTo('page2')">Login to System</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="page2" class="fade-in">
+        <nav class="navbar-p2">
+            <div class="logo-section-p2">
+                <div class="logo-icon-p2">B</div>
+                <span style="font-size: 24px; font-weight: 800; text-transform: uppercase;">Bloodline</span>
+            </div>
+            <a href="tel:102" class="call-section"><span>📞</span> Call for Blood</a>
+        </nav>
+        <header style="text-align: center; margin-bottom: 50px;">
+            <h1 style="color: #b30000; font-size: 44px; font-weight: 800; text-transform: uppercase;">Blood Bank Management</h1>
+            <p style="color: #636e72;">Operational Dashboard • Healthcare Services</p>
+        </header>
+
+        <div class="dashboard-grid">
+    <div class="option-card" onclick="window.location.href='3rd+add.html'">
+        <span class="mod-num">Module 01</span>
+        Blood Bag Count
+    </div>
+
+    <div class="option-card" onclick="window.location.href='check_expirydate.html'">
+    <span class="mod-num">Module 02</span>
+    Check Expiry Dates
+</div>
+
+    <div class="option-card" onclick="navigateTo('page3')">
+        <span class="mod-num">Module 03</span>
+        Patient's Enter
+    </div>
+
+    <div class="option-card" onclick="window.location.href='cold_chain.html'">
+    <span class="mod-num">Module 04</span>
+    Cold Chain Maintenance
+</div>
+
+    <div class="option-card" onclick="window.location.href='donor_receiver_record.html'">
+    <span class="mod-num">Module 05</span>
+    Donor to Receiver Blood Records
+</div>
+
+    <div class="option-card" onclick="window.location.href='BMWM.html'">
+    <span class="mod-num">Module 06</span>
+    BMWM
+</div>
+
+    <div class="option-card" onclick="window.location.href='attendence.html'">
+    <span class="mod-num">Module 07</span>
+    Staff Attendance
+</div>
+
+   <div class="option-card" onclick="window.location.href='blood_check.html'">
+    <span class="mod-num">Module 08</span>
+    Blood Sample Check
+</div>
+
+    <div class="option-card" onclick="window.location.href='rare_bloodgroup.html'">
+    <span class="mod-num">Module 09</span>
+    Rare Blood Special Record
+</div>
+    
+    <div class="option-card" onclick="window.location.href='donor_receiver_record.html'">
+    <span class="mod-num">Module 10</span>
+    Used Blood Bag Logs
+</div>
+
+    <div class="option-card" onclick="window.location.href='licence_renewal.html'">
+    <span class="mod-num">Module 11</span>
+    License Renewal
+</div>
+
+
+</div>
+    </div>
+
+    <div id="page3" class="fade-in">
+        <nav style="padding: 20px 40px; display: flex; align-items: center;">
+            <div style="width:35px; height:35px; background:#e11d48; border-radius:8px; display:flex; align-items:center; justify-content:center; color:white; font-weight:800;">B</div>
+            <span style="font-size: 22px; font-weight: 800; margin-left: 12px; text-transform: uppercase;">Bloodline System</span>
+        </nav>
+        <div class="registration-card">
+            <div style="text-align: center;">
+                <h2 style="font-size: 28px; margin-bottom: 10px;">Patient Registration</h2>
+                <p style="color:#64748b; margin-bottom:35px;">Please provide accurate medical details for the blood request.</p>
+            </div>
+            <form onsubmit="event.preventDefault(); alert('Request Logged!');">
+                <div class="form-group"><label>Patient Full Name</label><input type="text" placeholder="Enter name as per ID" required></div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group"><label>Blood Group</label><select required><option>A+</option><option>B+</option><option>O+</option><option>AB+</option></select></div>
+                    <div class="form-group"><label>Age</label><input type="number" placeholder="Years"></div>
+                </div>
+                <div class="form-group"><label>Current Hospital / City</label><input type="text" placeholder="Enter facility name" required></div>
+                <div class="form-group"><label>Relevant Medical History</label><textarea rows="2" placeholder="Any allergies?"></textarea></div>
+                <button type="submit" class="submit-btn">Submit Request</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="bottomNav">
+        <button id="backBtn" class="btn-back" onclick="handleBack()">← Back</button>
+    </div>
+
+    <script>
+        let current = 'page1';
+
+        function navigateTo(pageId) {
+            document.getElementById('page1').style.display = 'none';
+            document.getElementById('page2').style.display = 'none';
+            document.getElementById('page3').style.display = 'none';
+            
+            document.getElementById(pageId).style.display = 'block';
+            current = pageId;
+
+            const nav = document.getElementById('bottomNav');
+            const btnText = document.getElementById('backBtn');
+            
+            if(pageId === 'page1') {
+                nav.style.display = 'none';
+                document.body.style.overflow = 'hidden';
+            } else {
+                nav.style.display = 'flex';
+                document.body.style.overflow = 'auto';
+                btnText.innerText = (pageId === 'page2') ? "← Log Out" : "← Back to Dashboard";
+            }
+        }
+
+        function handleBack() {
+            if(current === 'page2') navigateTo('page1');
+            else if(current === 'page3') navigateTo('page2');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloodline - Inventory</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-red: #ff3131;
+            /* Mild bright status colors */
+            --status-green: #2ecc71;
+            --status-yellow: #f39c12;
+            --status-red: #e74c3c;
+            --bg-light: #f8f9fa;
+            --card-white: rgba(255, 255, 255, 0.8);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            background-color: var(--bg-light);
+            color: #2d3436;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Branding Left Top */
+        .brand-container {
+            position: absolute;
+            top: 30px;
+            left: 40px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-mark {
+            width: 30px;
+            height: 30px;
+            background: var(--primary-red);
+            border-radius: 50% 50% 50% 10%;
+            transform: rotate(-45deg);
+            box-shadow: 0 4px 10px rgba(255, 49, 49, 0.2);
+        }
+
+        .brand-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin: 0;
+            color: #1a1a1a;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-text span { color: var(--primary-red); }
+
+        /* Centered Header */
+        header {
+            margin-top: 100px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 5rem;
+            font-weight: 800;
+            margin: 0;
+            color: #1a1a1a;
+            letter-spacing: -2px;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: #636e72;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        /* Inventory Grid */
+        .inventory-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 30px;
+            width: 85%;
+            max-width: 1100px;
+            padding: 50px 0;
+        }
+
+        .blood-bag {
+            position: relative;
+            background: var(--card-white);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 35px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        }
+
+        .blood-bag:hover {
+            transform: translateY(-10px);
+            background: #ffffff;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            border-color: rgba(0, 0, 0, 0.1);
+        }
+
+        /* Status Glow Effects */
+        .status-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            filter: blur(35px);
+            z-index: -1;
+            opacity: 0.25;
+            transition: opacity 0.3s ease;
+        }
+
+        .blood-bag:hover .status-glow { opacity: 0.45; }
+
+        .green { background: var(--status-green); }
+        .yellow { background: var(--status-yellow); }
+        .red { background: var(--status-red); }
+
+        .bag-icon {
+            font-size: 2.8rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .bag-id {
+            font-weight: 700;
+            color: #2d3436;
+            font-size: 1rem;
+        }
+
+        /* Modal / Window */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 45px;
+            border-radius: 40px;
+            width: 340px;
+            text-align: center;
+            border: 1px solid rgba(0,0,0,0.05);
+            box-shadow: 0 40px 80px rgba(0,0,0,0.1);
+        }
+
+        .modal-content h3 { font-size: 1.6rem; margin: 0 0 10px 0; }
+        
+        .expiry-date-label { 
+            display: block;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            color: #636e72;
+        }
+        .expiry-date-label b { color: var(--primary-red); }
+
+        .modal-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 16px;
+            border-radius: 20px;
+            border: none;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-remove { background: #1a1a1a; color: white; }
+        .btn-remove:hover { background: var(--primary-red); transform: scale(1.02); }
+
+        .btn-keep { background: #f1f2f6; color: #2d3436; }
+        .btn-keep:hover { background: #dfe4ea; }
+
+    </style>
+</head>
+<body>
+
+    <div class="brand-container">
+        <div class="logo-mark"></div>
+        <h1 class="brand-text">blood<span>line</span></h1>
+    </div>
+
+    <header>
+        <span class="subtitle">Inventory Focus</span>
+        <h1>Rh+</h1>
+    </header>
+
+    <div class="inventory-container" id="inventory">
+        <div class="blood-bag" onclick="openModal('BAG-9901', 'Nov 28, 2026', this)">
+            <div class="status-glow green"></div>
+            <span class="bag-icon">🩸</span>
+            <span class="bag-id">BAG-9901</span>
+        </div>
+
+        <div class="blood-bag" onclick="openModal('BAG-8824', 'May 12, 2026', this)">
+            <div class="status-glow yellow"></div>
+            <span class="bag-icon">🩸</span>
+            <span class="bag-id">BAG-8824</span>
+        </div>
+
+        <div class="blood-bag" onclick="openModal('BAG-7704', 'Apr 19, 2026', this)">
+            <div class="status-glow red"></div>
+            <span class="bag-icon">🩸</span>
+            <span class="bag-id">BAG-7704</span>
+        </div>
+
+        <div class="blood-bag" onclick="openModal('BAG-9905', 'Dec 05, 2026', this)">
+            <div class="status-glow green"></div>
+            <span class="bag-icon">🩸</span>
+            <span class="bag-id">BAG-9905</span>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content">
+            <h3 id="modalTitle">BAG-XXXX</h3>
+            <span class="expiry-date-label">Expiry: <b id="modalExpiry">N/A</b></span>
+            <div class="modal-buttons">
+                <button class="btn btn-remove" onclick="removeBag()">Remove Bag</button>
+                <button class="btn btn-keep" onclick="closeModal()">Keep</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentBagElement = null;
+
+        function openModal(id, expiry, element) {
+            currentBagElement = element;
+            document.getElementById('modalTitle').innerText = id;
+            document.getElementById('modalExpiry').innerText = expiry;
+            document.getElementById('modalOverlay').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').style.display = 'none';
+            currentBagElement = null;
+        }
+
+        function removeBag() {
+            if (currentBagElement) {
+                currentBagElement.style.opacity = '0';
+                currentBagElement.style.transform = 'scale(0.5) rotate(10deg)';
+                
+                setTimeout(() => {
+                    currentBagElement.remove();
+                    closeModal();
+                }, 400);
+            }
+        }
+    </script>
+
+</body>
+</html>

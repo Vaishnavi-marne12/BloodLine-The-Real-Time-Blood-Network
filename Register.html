@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blood Line - Register</title>
+
+    <style>
+        body {
+            background-color: #fae8cd;
+            color: #550a0a;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #ff8383;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 8px rgba(253, 150, 150, 0.336);
+        }
+
+        .logo-area { display: flex; align-items: center; }
+        .logo-icon { font-size: 40px; margin-right: 10px; }
+        .brand-name { font-size: 28px; font-weight: bold; }
+
+        nav { background: #fda5bb; text-align: center; padding: 10px 0; }
+        nav a { text-decoration: none; color: #820000; font-weight: bold; margin: 0 20px; }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(130, 0, 0, 0.1);
+            display: flex;
+            gap: 40px;
+        }
+
+        .form-card {
+            flex: 1;
+            background: #fff5f5;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #ffdbb5;
+        }
+
+        h2 { color: #820000; margin-top: 0; border-bottom: 2px solid #fda5bb; padding-bottom: 10px; }
+
+        .input-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; color: #3a0000; }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ff8383;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .btn {
+            background: #ff3e3e;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover { background: #820000; }
+
+        .search-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: #fffcf8;
+            border-radius: 12px;
+            border: 2px dashed #fda5bb;
+            padding: 20px;
+        }
+
+        footer 
+        { text-align: center; padding: 20px; font-size: 14px; color: #ff004c; }
+
+        /* OPTIONS PAGE */
+        #optionsPage {
+            display: none;
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(130,0,0,0.1);
+            text-align: center;
+        }
+
+        .options-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .option-card {
+            background: #fff5f5;
+            border: 2px solid #fda5bb;
+            border-radius: 12px;
+            padding: 30px;
+            width: 200px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 20px;
+        }
+
+        .option-card:hover {
+            background: #ff8383;
+            color: white;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo-area">
+        <span class="logo-icon">❤️</span>
+        <span class="brand-name">BLOOD-LINE</span>
+    </div>
+    <div>Be the reason for someone's heartbeat...</div>
+</header>
+
+<nav>
+    <a href="HomePage.html">Home</a>
+    <a href="AboutUs.html">About Our Website</a>
+    <a href="ContactUs.html">Contact Us</a>
+</nav>
+
+<!-- MAIN PAGE -->
+<div class="container" id="mainPage">
+
+    <div class="form-card">
+        <h2>Join the Network</h2>
+        <p>Register yourself as a voluntary donor and be someone's hero.</p>
+
+        <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="Enter your name">
+        </div>
+
+        <div class="input-group">
+            <label>Blood Group</label>
+            <select>
+                <option>Select Group
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>O+</option>
+                <option>O-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+                <option>Rh+</option>
+                <option>Rh-</option>
+                </option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>City/Location</label>
+            <input type="text" placeholder="e.g. Pune, Mumbai">
+        </div>
+
+        <div class="input-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="Your contact number">
+        </div>
+
+        <button class="btn" onclick="showOptions()">Submit</button>
+    </div>
+
+    <div class="search-section">
+        <div class="emergency-pulse">🆘</div>
+        <h2>Emergency Search</h2>
+        <p>Need blood urgently? Search our real-time database.</p>
+
+        <div style="width: 80%;">
+            <select style="margin-bottom: 15px;">
+                <option>Required Blood Group</option>
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>O+</option>
+                <option>O-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+                <option>Rh+</option>
+                <option>Rh-</option>
+            </select>
+
+            <button class="btn" style="background:#3a0000;">Find Donors Near Me !</button>
+        </div>
+    </div>
+
+</div>
+
+<!-- OPTIONS PAGE -->
+<div id="optionsPage">
+
+    <h2>Our Website's Features Are....</h2>
+    <p>Select What You Are Interested In...</p>
+
+    <div class="options-container">
+        <div class="option-card" onclick="window.location.href='homeDonar.html'"> ❤️<br>Donate Blood</div>
+        <div class="option-card" onclick="window.location.href='Web5.html'">🏥<br>Camp Management</div>
+        <div class="option-card" onclick="window.location.href='homeMatcher.html'">🔍<br>Matcher</div>
+        <div class="option-card" onclick="window.location.href='Blood_count.html'"> 🩸<br>Blood Bank Management</div>
+    </div>
+</div>
+
+<footer>
+    The Real Time Blood Network | Every drop of blood is hope...
+</footer>
+
+<script>
+function showOptions() 
+{
+    document.getElementById("mainPage").style.display = "none";
+    document.getElementById("optionsPage").style.display = "block";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloodline | Campus Community Hub</title>
+    <style>
+        /* Basic reset and typography */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f9f9f9; color: #d75050; line-height: 1.6; }
+
+        /* Navigation */
+        nav { background: #b71c1c; color: white; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .logo { font-size: 1.5rem; font-weight: bold; }
+        .nav-links { list-style: none; display: flex; gap: 20px; }
+        .nav-links a { color: white; text-decoration: none; font-weight: 500; }
+
+        /* Hero Section */
+        .hero { background: linear-gradient(rgba(244, 100, 100, 0.6), rgba(226, 86, 86, 0.6)), url('https://placeholder.com'); 
+                height: 70vh; display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; text-align: center; background-size: cover; }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 10px; }
+        .cta-btn { background: #ff5252; padding: 12px 30px; border-radius: 5px; color: white; text-decoration: none; font-weight: bold; margin-top: 20px; }
+
+        /* Notification Marquee */
+        .notice-bar { background: #ffeb3b; padding: 10px; font-weight: bold; border-bottom: 2px solid #fbc02d; }
+
+        /* Community Hub Grid */
+        .container { width: 90%; margin: 40px auto; display: grid; grid-template-columns: 2fr 1fr; gap: 30px; }
+        .section-card { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 6px rgba(200, 64, 64, 0.05); margin-bottom: 20px; }
+        
+        /* Form Styling */
+        input, select, textarea { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px; }
+        .submit-btn { background: #b71c1c; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 4px; }
+
+        footer { background: #212121; color: white; text-align: center; padding: 20px; margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Bloodline Hub</div>
+        
+    </nav>
+
+    <div class="notice-bar">
+        <marquee behavior="scroll" direction="left">
+            🚨 Urgent: Type O- Negative blood needed at Campus Medical Center. | Next Blood Drive: Oct 15th at Student Union.
+        </marquee>
+    </div>
+
+    <header class="hero">
+        <h1>Connect. Donate. Save Lives.</h1>
+        <p>The centralized hub for campus blood donation and community health awareness.</p>
+        
+    </header>
+    <a href="Web6.html">Benefits of Blood donation</a>
+
+    <div class="container">
+        <!-- Main Content -->
+        <main>
+            <section id="donate" class="section-card">
+                <h2>Donor Registration</h2>
+                <p>Register as a campus donor to receive alerts when your blood type is in high demand.</p>
+                <form>
+                    <input type="text" placeholder="Full Name" required>
+                    <input type="email" placeholder="Campus Email" required>
+                    <select required>
+                        <option value="">Select Blood Group</option>
+                        <option value="A+">A+</option><option value="A-">A-</option>
+                        <option value="B+">B+</option><option value="B-">B-</option>
+                        <option value="O+">O+</option><option value="O-">O-</option>
+                        <option value="AB+">AB+</option><option value="AB-">AB-</option>
+                    </select>
+                    <button type="submit" class="submit-btn">Register Now</button>
+                </form>
+            </section>
+
+            <section id="events" class="section-card">
+                <h2>Upcoming Community Events</h2>
+                <ul>
+                    <li><strong>Health Workshop:</strong> Understanding Rare Blood Types - Sept 20</li>
+                    <li><strong>Mega Blood Drive:</strong> Main Auditorium - Oct 15</li>
+                </ul>
+            </section>
+        </main>
+
+        <!-- Sidebar -->
+        <aside>
+            <div class="section-card">
+                <h3>Live Donor Stats</h3>
+                <p>Total Registered: <strong>1,240</strong></p>
+                <p>Lives Impacted: <strong>3,720</strong></p>
+            </div>
+            <div class="section-card">
+                <h3>Emergency Contacts</h3>
+                <p>Campus Clinic: 555-0199</p>
+                <p>Blood Bank: 555-0123</p>
+            </div>
+        </aside>
+    </div>
+
+    
+
+</body>
+</html>

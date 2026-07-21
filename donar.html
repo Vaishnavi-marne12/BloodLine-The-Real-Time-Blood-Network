@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BloodLine — Donor Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red:        #e02020;
+    --red-deep:   #b01515;
+    --red-light:  #fff1f1;
+    --red-mid:    #ffd6d6;
+    --red-glow:   rgba(224,32,32,0.14);
+    --bg:         #fdf6f6;
+    --surface:    #ffffff;
+    --surface2:   #fff8f8;
+    --border:     #f0d4d4;
+    --border2:    #e8c8c8;
+    --text:       #1a0a0a;
+    --text-sub:   #7a4a4a;
+    --text-muted: #b08080;
+    --green:      #1d9e5a;
+    --green-bg:   #edfaf3;
+    --amber:      #c97a00;
+    --amber-bg:   #fff8ec;
+    --white:      #ffffff;
+    --radius:     18px;
+    --nav-h:      68px;
+    --shadow:     0 4px 28px rgba(180,60,60,0.10);
+    --shadow-lg:  0 8px 40px rgba(180,60,60,0.16);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(253,246,246,0.92);
+    backdrop-filter: blur(24px);
+    border-bottom: 1.5px solid var(--border);
+    padding: 0 22px;
+    height: var(--nav-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    color: var(--red);
+  }
+
+  .logo-drop {
+    width: 36px; height: 36px;
+    background: var(--red);
+    border-radius: 50% 50% 50% 10%;
+    transform: rotate(-30deg);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 18px rgba(224,32,32,0.35);
+    animation: pulse-glow 2.8s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+
+  .logo-drop::after {
+    content: '';
+    width: 10px; height: 10px;
+    background: rgba(255,255,255,0.4);
+    border-radius: 50%;
+    transform: rotate(30deg) translate(-3px,-3px);
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 4px 18px rgba(224,32,32,0.28); }
+    50%       { box-shadow: 0 4px 32px rgba(224,32,32,0.55); }
+  }
+
+  .header-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    background: var(--red-light);
+    padding: 5px 12px;
+    border-radius: 30px;
+    border: 1px solid var(--red-mid);
+  }
+
+  /* ── BOTTOM NAV ── */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--white);
+    border-top: 1.5px solid var(--border);
+    display: flex;
+    padding: 6px 6px env(safe-area-inset-bottom, 6px);
+    box-shadow: 0 -4px 24px rgba(180,60,60,0.08);
+  }
+
+  .nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 4px;
+    cursor: pointer;
+    transition: all 0.22s;
+    border-radius: 14px;
+    margin: 0 3px;
+    position: relative;
+  }
+
+  .nav-item.active { background: var(--red-light); }
+
+  .nav-item .nav-icon { font-size: 22px; line-height: 1; }
+
+  .nav-item .nav-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    transition: color 0.2s;
+  }
+
+  .nav-item.active .nav-label { color: var(--red); }
+
+  .nav-badge {
+    position: absolute;
+    top: 7px; right: 16px;
+    width: 9px; height: 9px;
+    background: var(--red);
+    border-radius: 50%;
+    border: 2.5px solid var(--white);
+    animation: badge-ping 2s ease infinite;
+  }
+
+  @keyframes badge-ping {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.6; transform: scale(1.35); }
+  }
+
+  /* ── PAGES ── */
+  .page { display: none; padding: 22px 18px 110px; animation: fadeIn 0.28s ease; }
+  .page.active { display: block; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── SECTION HEADERS ── */
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 900;
+    margin-bottom: 18px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: -0.02em;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: var(--red-mid);
+    border-radius: 2px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+
+  .card:hover { border-color: var(--red-mid); box-shadow: var(--shadow-lg); }
+
+  /* ── PROFILE HERO ── */
+  .profile-hero {
+    background: linear-gradient(135deg, #fff 0%, var(--red-light) 100%);
+    border: 1.5px solid var(--red-mid);
+    border-radius: 22px;
+    padding: 26px 22px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .profile-hero::before {
+    content: '';
+    position: absolute;
+    bottom: -30px; right: -30px;
+    width: 130px; height: 130px;
+    background: radial-gradient(circle, rgba(224,32,32,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .profile-hero::after {
+    content: '🩸';
+    position: absolute;
+    top: 12px; right: 60px;
+    font-size: 56px;
+    opacity: 0.08;
+    pointer-events: none;
+  }
+
+  .avatar {
+    width: 74px; height: 74px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--red-deep), var(--red));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: white;
+    flex-shrink: 0;
+    box-shadow: 0 6px 24px rgba(224,32,32,0.38);
+  }
+
+  .profile-info h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+
+  .profile-info p {
+    font-size: 14px;
+    color: var(--text-sub);
+    margin-top: 3px;
+    font-weight: 500;
+  }
+
+  .blood-badge {
+    display: inline-flex;
+    align-items: center;
+    background: var(--red);
+    color: white;
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 30px;
+    margin-top: 8px;
+    letter-spacing: 0.04em;
+    box-shadow: 0 2px 10px rgba(224,32,32,0.30);
+  }
+
+  /* ── STATS GRID ── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s;
+  }
+
+  .stat-card:hover { box-shadow: var(--shadow-lg); border-color: var(--red-mid); }
+
+  .stat-icon { font-size: 24px; margin-bottom: 6px; }
+
+  .stat-value {
+    font-family: 'Fraunces', serif;
+    font-size: 30px;
+    font-weight: 900;
+    color: var(--text);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    margin-top: 4px;
+    font-weight: 700;
+  }
+
+  /* ── INFO ROWS ── */
+  .info-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 0;
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  .info-row:last-child { border-bottom: none; }
+
+  .info-label {
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+
+  .info-value {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    text-align: right;
+  }
+
+  /* ── EDIT FORM ── */
+  .form-group { margin-bottom: 14px; }
+
+  .form-label {
+    display: block;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--text-sub);
+    margin-bottom: 7px;
+    font-weight: 700;
+  }
+
+  .form-input {
+    width: 100%;
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .form-input:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 4px rgba(224,32,32,0.09);
+    background: var(--white);
+  }
+
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  /* ── BUTTONS ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 11px 22px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.01em;
+  }
+
+  .btn-primary {
+    background: var(--red);
+    color: white;
+    width: 100%;
+    padding: 15px;
+    font-size: 16px;
+    border-radius: 14px;
+    box-shadow: 0 6px 22px rgba(224,32,32,0.32);
+  }
+
+  .btn-primary:hover { background: var(--red-deep); box-shadow: 0 8px 32px rgba(224,32,32,0.45); transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--red);
+    border: 1.5px solid var(--red);
+    padding: 10px 20px;
+  }
+
+  .btn-outline:hover { background: var(--red-light); }
+
+  .btn-ghost {
+    background: var(--red-light);
+    color: var(--text-sub);
+    padding: 9px 16px;
+    font-size: 14px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+
+  .btn-ghost:hover { background: var(--red-mid); }
+
+  .btn-accept {
+    background: linear-gradient(135deg, var(--red-deep), var(--red));
+    color: white;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(224,32,32,0.28);
+    letter-spacing: 0.02em;
+  }
+
+  .btn-accept:hover { box-shadow: 0 6px 22px rgba(224,32,32,0.44); transform: translateY(-1px); }
+
+  /* ── NOTIFICATIONS ── */
+  .notif-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  .notif-item:last-child { border-bottom: none; }
+
+  .notif-dot {
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  .notif-dot.urgent  { background: var(--red);   box-shadow: 0 0 8px rgba(224,32,32,0.5); }
+  .notif-dot.info    { background: var(--amber); }
+  .notif-dot.success { background: var(--green); }
+
+  .notif-text { font-size: 15px; line-height: 1.55; font-weight: 500; color: var(--text); }
+  .notif-time { font-size: 12px; color: var(--text-muted); margin-top: 3px; font-weight: 600; }
+
+  .notif-tag {
+    display: inline-block;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    padding: 3px 9px;
+    border-radius: 5px;
+    font-weight: 800;
+    margin-bottom: 5px;
+  }
+
+  .notif-tag.urgent   { background: var(--red-light);  color: var(--red);   border: 1px solid var(--red-mid); }
+  .notif-tag.reminder { background: var(--amber-bg);   color: var(--amber); border: 1px solid #f0d698; }
+  .notif-tag.success  { background: var(--green-bg);   color: var(--green); border: 1px solid #b5e8cf; }
+
+  /* ── HISTORY TIMELINE ── */
+  .timeline { position: relative; padding-left: 26px; }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 0; bottom: 0;
+    width: 2px;
+    background: var(--red-mid);
+    border-radius: 2px;
+  }
+
+  .timeline-item { position: relative; margin-bottom: 24px; }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -22px; top: 7px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--red);
+    border: 3px solid var(--bg);
+    box-shadow: 0 0 10px rgba(224,32,32,0.45);
+  }
+
+  .timeline-date {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    margin-bottom: 3px;
+    font-weight: 700;
+  }
+
+  .timeline-title { font-size: 17px; font-weight: 700; color: var(--text); }
+  .timeline-sub { font-size: 13px; color: var(--text-sub); margin-top: 2px; font-weight: 500; }
+
+  .volume-pill {
+    display: inline-block;
+    background: var(--red-light);
+    color: var(--red);
+    border: 1px solid var(--red-mid);
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-top: 6px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── AVAILABILITY ── */
+  .toggle-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .toggle-info h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+
+  .toggle-info p {
+    font-size: 13px;
+    color: var(--text-sub);
+    margin-top: 3px;
+    font-weight: 500;
+  }
+
+  .toggle { position: relative; width: 56px; height: 30px; }
+  .toggle input { opacity: 0; width: 0; height: 0; }
+
+  .toggle-slider {
+    position: absolute;
+    inset: 0;
+    background: var(--border2);
+    border-radius: 15px;
+    cursor: pointer;
+    transition: background 0.3s;
+    border: 1.5px solid var(--border);
+  }
+
+  .toggle-slider::before {
+    content: '';
+    position: absolute;
+    width: 22px; height: 22px;
+    left: 3px; top: 3px;
+    background: var(--text-muted);
+    border-radius: 50%;
+    transition: all 0.3s;
+  }
+
+  .toggle input:checked + .toggle-slider { background: var(--red); border-color: var(--red); }
+  .toggle input:checked + .toggle-slider::before { transform: translateX(26px); background: white; }
+
+  /* ── REQUEST CARD ── */
+  .request-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+
+  .request-card:hover { border-color: var(--red-mid); box-shadow: var(--shadow-lg); }
+
+  .request-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .urgency-badge {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    padding: 4px 12px;
+    border-radius: 30px;
+  }
+
+  .urgency-badge.critical {
+    background: var(--red-light);
+    color: var(--red);
+    border: 1.5px solid var(--red-mid);
+  }
+
+  .urgency-badge.high {
+    background: var(--amber-bg);
+    color: var(--amber);
+    border: 1.5px solid #f0d698;
+  }
+
+  .urgency-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: badge-ping 1.5s ease infinite;
+  }
+
+  .request-blood {
+    font-family: 'Fraunces', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--red);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .request-details { font-size: 14px; color: var(--text-sub); margin-top: 5px; font-weight: 500; }
+
+  .request-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+  }
+
+  .request-meta { font-size: 13px; color: var(--text-muted); font-weight: 600; }
+
+  /* ── NEXT ELIGIBLE ── */
+  .eligible-bar-wrap { margin-top: 10px; }
+
+  .eligible-bar-bg {
+    background: var(--red-light);
+    border: 1px solid var(--red-mid);
+    border-radius: 6px;
+    height: 8px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+
+  .eligible-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--red-deep), var(--red));
+    border-radius: 6px;
+    width: 65%;
+  }
+
+  .eligible-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 6px;
+    color: var(--text-sub);
+  }
+
+  .card-sub-title {
+    font-family: 'Fraunces', serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo">
+    <div class="logo-drop"></div>
+    BLOODLINE
+  </div>
+  <div class="header-tag">Donor Portal</div>
+</header>
+
+<!-- PAGES -->
+
+<!-- ① PROFILE -->
+<div id="profile" class="page active">
+
+  <div class="profile-hero" id="viewProfile">
+    <div class="avatar" id="avatarInitials">RS</div>
+    <div class="profile-info">
+      <h2 id="nameText">Rahul Sharma</h2>
+      <p id="addressText">Mumbai, Maharashtra</p>
+      <div class="blood-badge" id="bloodText">🩸 O+</div>
+    </div>
+    <button class="btn btn-ghost" style="position:absolute;top:16px;right:16px;font-size:13px;" onclick="editProfile()">✏️ Edit</button>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">💉</div>
+      <div class="stat-value">2</div>
+      <div class="stat-label">Donations</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🏥</div>
+      <div class="stat-value">2</div>
+      <div class="stat-label">Lives Helped</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">📅</div>
+      <div class="stat-value" id="ageText">25</div>
+      <div class="stat-label">Age</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">⚖️</div>
+      <div class="stat-value"><span id="weightText">70</span><span style="font-size:14px;color:var(--text-muted);font-weight:600;">kg</span></div>
+      <div class="stat-label">Weight</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-sub-title">Physical Info</div>
+    <div class="info-row">
+      <span class="info-label">Height</span>
+      <span class="info-value"><span id="heightText">175</span> cm</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Weight</span>
+      <span class="info-value"><span id="weightText2">70</span> kg</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-sub-title">Next Donation</div>
+    <p style="font-size:14px;color:var(--text-sub);font-weight:500;">Based on your last donation on Jan 12, 2026</p>
+    <div class="eligible-bar-wrap">
+      <div class="eligible-bar-bg">
+        <div class="eligible-bar-fill"></div>
+      </div>
+      <div class="eligible-label">
+        <span>Last: 12 Jan 2026</span>
+        <span style="color:var(--green);font-weight:700;">✅ Eligible: Apr 14, 2026</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- EDIT FORM -->
+<div id="editProfileBox" class="page" style="padding-bottom:110px;">
+  <div class="section-title">Edit Profile</div>
+
+  <div class="card">
+    <div class="form-group">
+      <label class="form-label">Full Name</label>
+      <input class="form-input" id="nameInput" placeholder="Your name">
+    </div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label">Blood Group</label>
+        <input class="form-input" id="bloodInput" placeholder="e.g. O+">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Age</label>
+        <input class="form-input" id="ageInput" placeholder="Age" type="number">
+      </div>
+    </div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label">Weight (kg)</label>
+        <input class="form-input" id="weightInput" placeholder="kg" type="number">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Height (cm)</label>
+        <input class="form-input" id="heightInput" placeholder="cm" type="number">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">City / Address</label>
+      <input class="form-input" id="addressInput" placeholder="Your city">
+    </div>
+  </div>
+
+  <button class="btn btn-primary" onclick="saveProfile()">💾 Save Profile</button>
+  <button class="btn btn-ghost" style="width:100%;margin-top:10px;" onclick="cancelEdit()">Cancel</button>
+</div>
+
+<!-- ② NOTIFICATIONS -->
+<div id="notifications" class="page">
+  <div class="section-title">Notifications</div>
+
+  <div class="card">
+    <div class="notif-item">
+      <div class="notif-dot urgent"></div>
+      <div>
+        <div class="notif-tag urgent">🚨 Urgent</div>
+        <div class="notif-text">O+ blood critically needed at Wockhardt Hospital, Mumbai. Your blood type matches!</div>
+        <div class="notif-time">5 minutes ago</div>
+      </div>
+    </div>
+    <div class="notif-item">
+      <div class="notif-dot success"></div>
+      <div>
+        <div class="notif-tag success">✅ Confirmed</div>
+        <div class="notif-text">Your January donation was successfully processed. Thank you for saving a life!</div>
+        <div class="notif-time">2 days ago</div>
+      </div>
+    </div>
+    <div class="notif-item">
+      <div class="notif-dot info"></div>
+      <div>
+        <div class="notif-tag reminder">⏰ Reminder</div>
+        <div class="notif-text">You'll be eligible to donate again on April 14, 2026. Keep yourself hydrated!</div>
+        <div class="notif-time">1 week ago</div>
+      </div>
+    </div>
+    <div class="notif-item">
+      <div class="notif-dot urgent"></div>
+      <div>
+        <div class="notif-tag urgent">🚨 Urgent</div>
+        <div class="notif-text">AB− blood needed urgently — a rare match. Share with your network.</div>
+        <div class="notif-time">3 hours ago</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ③ HISTORY -->
+<div id="history" class="page">
+  <div class="section-title">Donation History</div>
+
+  <div class="stats-grid" style="margin-bottom:20px;">
+    <div class="stat-card">
+      <div class="stat-icon">🩸</div>
+      <div class="stat-value">2</div>
+      <div class="stat-label">Total Donations</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">💧</div>
+      <div class="stat-value">900<span style="font-size:14px;color:var(--text-muted);font-weight:600;">ml</span></div>
+      <div class="stat-label">Total Volume</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">12 January 2026</div>
+        <div class="timeline-title">Whole Blood Donation</div>
+        <div class="timeline-sub">KEM Hospital, Mumbai</div>
+        <div class="volume-pill">450 ml · O+</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">05 October 2025</div>
+        <div class="timeline-title">Whole Blood Donation</div>
+        <div class="timeline-sub">Breach Candy Hospital, Mumbai</div>
+        <div class="volume-pill">450 ml · O+</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ④ AVAILABILITY -->
+<div id="availability" class="page">
+  <div class="section-title">Availability</div>
+
+  <div class="toggle-card">
+    <div class="toggle-info">
+      <h4>Available to Donate</h4>
+      <p id="availStatus" style="color:var(--green);font-weight:700;">You are currently available</p>
+    </div>
+    <label class="toggle">
+      <input type="checkbox" checked onchange="toggleAvail(this)">
+      <span class="toggle-slider"></span>
+    </label>
+  </div>
+
+  <div class="section-title" style="font-size:20px;">Active Requests</div>
+
+  <div class="request-card">
+    <div class="request-header">
+      <div>
+        <div class="request-blood">O+</div>
+        <div class="request-details">Patient needs whole blood</div>
+      </div>
+      <span class="urgency-badge critical"><span class="urgency-dot"></span> Critical</span>
+    </div>
+    <div style="font-size:14px;color:var(--text-sub);font-weight:500;">📍 Wockhardt Hospital, Mumbai &nbsp;·&nbsp; 3.2 km away</div>
+    <div class="request-footer">
+      <span class="request-meta">⏱ Posted 5 min ago</span>
+      <button class="btn btn-accept" onclick="acceptRequest(this)">Accept ✓</button>
+    </div>
+  </div>
+
+  <div class="request-card">
+    <div class="request-header">
+      <div>
+        <div class="request-blood">AB−</div>
+        <div class="request-details">Emergency surgical need</div>
+      </div>
+      <span class="urgency-badge high"><span class="urgency-dot"></span> High</span>
+    </div>
+    <div style="font-size:14px;color:var(--text-sub);font-weight:500;">📍 Hinduja Hospital, Mumbai &nbsp;·&nbsp; 7.8 km away</div>
+    <div class="request-footer">
+      <span class="request-meta">⏱ Posted 1 hr ago</span>
+      <button class="btn btn-accept" onclick="acceptRequest(this)">Accept ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <div class="nav-item active" onclick="showPage('profile', this)">
+    <span class="nav-icon">🏠</span>
+    <span class="nav-label">Profile</span>
+  </div>
+  <div class="nav-item" onclick="showPage('notifications', this)" style="position:relative;">
+    <span class="nav-icon">🔔</span>
+    <span class="nav-label">Alerts</span>
+    <span class="nav-badge"></span>
+  </div>
+  <div class="nav-item" onclick="showPage('history', this)">
+    <span class="nav-icon">📜</span>
+    <span class="nav-label">History</span>
+  </div>
+  <div class="nav-item" onclick="showPage('availability', this)">
+    <span class="nav-icon">🟢</span>
+    <span class="nav-label">Requests</span>
+  </div>
+</nav>
+
+<script>
+  function showPage(pageId, el) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    if (el) el.classList.add('active');
+  }
+
+  function editProfile() {
+    const fields = ['name','blood','age','weight','height','address'];
+    fields.forEach(f => {
+      const src = document.getElementById(f+'Text');
+      if (src) document.getElementById(f+'Input').value = src.innerText.replace('🩸 ','');
+    });
+    document.getElementById('profile').classList.remove('active');
+    document.getElementById('editProfileBox').classList.add('active');
+  }
+
+  function saveProfile() {
+    const n  = document.getElementById('nameInput').value.trim()   || 'Rahul Sharma';
+    const bl = document.getElementById('bloodInput').value.trim()  || 'O+';
+    const ag = document.getElementById('ageInput').value.trim()    || '25';
+    const wt = document.getElementById('weightInput').value.trim() || '70';
+    const ht = document.getElementById('heightInput').value.trim() || '175';
+    const ad = document.getElementById('addressInput').value.trim()|| 'Mumbai';
+
+    document.getElementById('nameText').innerText    = n;
+    document.getElementById('bloodText').innerText   = '🩸 ' + bl;
+    document.getElementById('ageText').innerText     = ag;
+    document.getElementById('weightText').innerText  = wt;
+    document.getElementById('weightText2').innerText = wt;
+    document.getElementById('heightText').innerText  = ht;
+    document.getElementById('addressText').innerText = ad;
+
+    const initials = n.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+    document.getElementById('avatarInitials').innerText = initials;
+
+    cancelEdit();
+  }
+
+  function cancelEdit() {
+    document.getElementById('editProfileBox').classList.remove('active');
+    document.getElementById('profile').classList.add('active');
+  }
+
+  function toggleAvail(cb) {
+    const s = document.getElementById('availStatus');
+    s.textContent = cb.checked ? 'You are currently available' : 'You are marked unavailable';
+    s.style.color = cb.checked ? 'var(--green)' : 'var(--text-muted)';
+  }
+
+  function acceptRequest(btn) {
+    const card = btn.closest('.request-card');
+    btn.textContent = '✅ Accepted';
+    btn.style.background = 'var(--green)';
+    btn.style.color = '#fff';
+    btn.disabled = true;
+    card.style.opacity = '0.6';
+  }
+</script>
+</body>
+</html>

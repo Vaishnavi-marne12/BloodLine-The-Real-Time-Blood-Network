@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloodline | Patient Registration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-red: #ff3131;
+            --bg-light: #f8f9fa;
+            --glass: rgba(255, 255, 255, 0.95);
+            --border: #e2e8f0;
+            --text-main: #0f172a;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            background-color: var(--bg-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        /* Branding */
+        .brand-container {
+            position: absolute;
+            top: 30px;
+            left: 40px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-mark {
+            width: 30px;
+            height: 30px;
+            background: var(--primary-red);
+            border-radius: 50% 50% 50% 10%;
+            transform: rotate(-45deg);
+        }
+
+        .brand-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin: 0;
+            color: var(--text-main);
+        }
+        .brand-text span { color: var(--primary-red); }
+
+        /* Back Button */
+        .back-btn {
+            position: absolute;
+            top: 35px;
+            right: 40px;
+            text-decoration: none;
+            color: #64748b;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 8px 18px;
+            background: white;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            transition: 0.3s;
+        }
+        .back-btn:hover { background: var(--primary-red); color: white; border-color: var(--primary-red); }
+
+        /* Registration Card Styling */
+        .registration-card {
+            background: var(--glass);
+            width: 100%;
+            max-width: 550px;
+            padding: 50px;
+            border-radius: 35px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.06);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            margin-top: 60px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input, select, textarea {
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: 0.3s;
+            outline: none;
+            background: #ffffff;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary-red);
+            box-shadow: 0 0 0 4px rgba(255, 49, 49, 0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--primary-red);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 15px;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 49, 49, 0.3);
+            filter: brightness(1.1);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="brand-container">
+        <div class="logo-mark"></div>
+        <h1 class="brand-text">blood<span>line</span></h1>
+    </div>
+
+    <a href="Blood_count.html" class="back-btn">← DASHBOARD</a>
+
+    <div class="registration-card">
+        <div style="text-align: center;">
+            <h2 style="font-size: 32px; margin-bottom: 10px; font-weight: 800; letter-spacing: -1px;">Patient Registration</h2>
+            <p style="color:#64748b; margin-bottom:35px; font-weight: 500;">Please provide accurate medical details for the blood request.</p>
+        </div>
+
+        <form onsubmit="event.preventDefault(); alert('Request Logged Successfully!');">
+            
+            <div class="form-group">
+                <label>Patient Full Name</label>
+                <input type="text" 
+                       placeholder="Enter name as per ID" 
+                       pattern="[A-Za-z\s]+" 
+                       title="Please enter only letters" 
+                       required>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div class="form-group">
+                    <label>Blood Group</label>
+                    <select required>
+                        <option value="" disabled selected>Select</option>
+                        <option>A+</option><option>A-</option>
+                        <option>B+</option><option>B-</option>
+                        <option>O+</option><option>O-</option>
+                        <option>AB+</option><option>AB-</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Age</label>
+                    <input type="number" min="0" max="120" placeholder="Years" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Date of Registration</label>
+                <input type="date" id="regDate" required>
+            </div>
+
+            <div class="form-group">
+                <label>Current Hospital / City</label>
+                <input type="text" placeholder="Enter facility name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Relevant Medical History</label>
+                <textarea rows="2" placeholder="Any allergies or past conditions?"></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit Request</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('regDate').valueAsDate = new Date();
+    </script>
+
+</body>
+</html>

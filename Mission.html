@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Blood Line - Our Mission</title>
+        <style>
+            body {
+                background-color: #fae8cd;
+                color: #550a0a;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                margin: 0;
+                padding: 0;
+            }
+
+            header {
+                background-color: #ff8383;
+                color: white;
+                padding: 15px 30px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                box-shadow: 0 4px 8px rgba(253, 150, 150, 0.336);
+            }
+
+            .logo-area { display: flex; align-items: center; }
+            .logo-icon { font-size: 40px; margin-right: 10px; }
+            .brand-name { font-size: 28px; font-weight: bold; }
+
+            nav { background: #fda5bb; text-align: center; padding: 10px 0; }
+            nav a { text-decoration: none; color: #820000; font-weight: bold; margin: 0 20px; }
+
+            .container {
+                max-width: 1000px;
+                margin: 30px auto;
+                padding: 30px;
+                background: white;
+                border-radius: 15px;
+                box-shadow: 0 10px 30px rgba(130, 0, 0, 0.1);
+            }
+
+            h1 { color: #3a0000; text-align: center; margin-bottom: 10px; }
+            .subtitle { text-align: center; color: #820000; font-style: italic; margin-bottom: 40px; }
+
+            /* Mission Card Layout */
+            .mission-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 25px;
+            }
+
+            .mission-card {
+                background: #fff5f5;
+                padding: 25px;
+                border-radius: 12px;
+                border-left: 6px solid #ff3e3e;
+                transition: transform 0.3s;
+            }
+
+            .mission-card:hover {
+                transform: translateY(-5px);
+                background: #ffdbb5;
+            }
+
+            .mission-card h3 {
+                color: #3a0000;
+                margin-top: 0;
+                display: flex;
+                align-items: center;
+            }
+
+            .mission-card span { font-size: 24px; margin-right: 10px; }
+
+            .mission-card p {
+                font-size: 16px;
+                line-height: 1.6;
+                margin-bottom: 0;
+            }
+
+            /* Large Quote Section */
+            .vision-statement {
+                margin-top: 40px;
+                padding: 30px;
+                background: #820000;
+                color: white;
+                border-radius: 12px;
+                text-align: center;
+            }
+
+            footer { text-align: center; padding: 20px; font-size: 14px; color: #ff004c; }
+        </style>
+    </head>
+    <body>
+
+        <header>
+            <div class="logo-area">
+                <span class="logo-icon">❤️</span>
+                <span class="brand-name">BLOOD-LINE</span>
+            </div>
+            <div>Our Purpose</div>
+        </header>
+
+        <nav>
+            <a href="HomePage.html">Home</a>
+            <a href="ContactUs.html">Contact Us</a>
+        </nav>
+
+        <div class="container">
+            <h1>Our Mission & Vision</h1>
+            <p class="subtitle">"Driven by technology, fueled by humanity."</p>
+
+            <div class="mission-grid">
+                <!-- Mission 1 -->
+                <div class="mission-card">
+                    <h3><span>⚡</span> Real-Time Connection</h3>
+                    <p>Our primary mission is to eliminate the search-time for blood by providing an instant, location-based network that connects donors to recipients in seconds.</p>
+                </div>
+
+                <!-- Mission 2 -->
+                <div class="mission-card">
+                    <h3><span>🌍</span> Community Heroes</h3>
+                    <p>We aim to build a global community of voluntary donors where every individual is empowered to share the gift of life through a simple, transparent platform.</p>
+                </div>
+
+                <!-- Mission 3 -->
+                <div class="mission-card">
+                    <h3><span>🎓</span> Awareness & Education</h3>
+                    <p>To transform blood donation from an "emergency-only" thought into a proactive lifestyle. We educate and inspire regular, unpaid donations.</p>
+                </div>
+
+                <!-- Mission 4 -->
+                <div class="mission-card">
+                    <h3><span>🛡️</span> Zero Delays</h3>
+                    <p>To ensure that no life is ever lost due to the unavailability of blood or lack of information. We make "Finding a Donor" the easiest part of a medical crisis.</p>
+                </div>
+            </div>
+
+            <div class="vision-statement">
+                <h2>Our Vision</h2>
+                <p style="font-size: 20px;">"To create a world where safe blood is available to everyone, everywhere, at the exact moment they need it."</p>
+            </div>
+        </div>
+
+        <footer>
+            Blood Line | Every drop counts. Every mission saves a life.
+        </footer>
+
+    </body>
+</html>

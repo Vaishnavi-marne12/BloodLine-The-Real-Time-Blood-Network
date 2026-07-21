@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Donation Eligibility - Community Hub</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        /* --- CRITERIA SECTION STYLING --- */
+        .donation-criteria {
+            padding: 50px 20px;
+            text-align: center;
+            background: white;
+        }
+
+        .section-headline {
+            font-size: 3rem;
+            color: #d90429; /* Bold Red */
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .sub-headline {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Grid for Cards */
+        .criteria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Individual Card Styles */
+        .criteria-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            border-top: 5px solid #d90429;
+        }
+
+        .criteria-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .criteria-card h3 {
+            font-size: 1.5rem;
+            color: #333;
+            margin-top: 0;
+        }
+
+        .criteria-card p {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .section-headline { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Criteria Section -->
+<section class="donation-criteria">
+    <h1 class="section-headline">Who Can Donate Blood?</h1>
+    <p class="sub-headline">Your small gift can be their big smile. Ensure you meet the following requirements before your appointment.</p>
+    
+    <div class="criteria-grid">
+        <!-- Card 1 -->
+        <div class="criteria-card">
+            <span class="icon">🎂</span>
+            <h3>Age</h3>
+            <p>You must be between <strong>18 and 65 years old</strong>. First-time donors should generally be under 60.</p>
+        </div>
+        
+        <!-- Card 2 -->
+        <div class="criteria-card">
+            <span class="icon">⚖️</span>
+            <h3>Weight</h3>
+            <p>You must weigh at least <strong>45-50 kg</strong> (approx. 110 lbs) to donate safely.</p>
+        </div>
+        
+        <!-- Card 3 -->
+        <div class="criteria-card">
+            <span class="icon">❤️</span>
+            <h3>Health</h3>
+            <p>You must be in <strong>good health</strong>, feel well, and not have any contagious illnesses.</p>
+        </div>
+        
+        <!-- Card 4 -->
+        <div class="criteria-card">
+            <span class="icon">🩸</span>
+            <h3>Hemoglobin</h3>
+            <p>A minimum hemoglobin level of <strong>12.5 g/dL</strong> is required to ensure donor safety.</p>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

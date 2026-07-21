@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BloodLine — Eligibility Check</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red:        #e02020;
+    --red-deep:   #b01515;
+    --red-light:  #fff1f1;
+    --red-mid:    #ffd6d6;
+    --red-glow:   rgba(224,32,32,0.14);
+    --bg:         #fdf6f6;
+    --surface:    #ffffff;
+    --surface2:   #fff8f8;
+    --border:     #f0d4d4;
+    --border2:    #e8c8c8;
+    --text:       #1a0a0a;
+    --text-sub:   #7a4a4a;
+    --text-muted: #b08080;
+    --green:      #1d9e5a;
+    --green-bg:   #edfaf3;
+    --green-mid:  #b5e8cf;
+    --amber:      #c97a00;
+    --amber-bg:   #fff8ec;
+    --amber-mid:  #f0d698;
+    --white:      #ffffff;
+    --radius:     18px;
+    --nav-h:      68px;
+    --shadow:     0 4px 28px rgba(180,60,60,0.10);
+    --shadow-lg:  0 8px 40px rgba(180,60,60,0.16);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(253,246,246,0.92);
+    backdrop-filter: blur(24px);
+    border-bottom: 1.5px solid var(--border);
+    padding: 0 22px; height: var(--nav-h);
+    display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 2px 16px rgba(180,60,60,0.07);
+  }
+
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Fraunces', serif; font-weight: 900;
+    font-size: 22px; letter-spacing: -0.01em; color: var(--red);
+  }
+
+  .logo-drop {
+    width: 36px; height: 36px; background: var(--red);
+    border-radius: 50% 50% 50% 10%; transform: rotate(-30deg);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 18px rgba(224,32,32,0.35);
+    animation: pulse-glow 2.8s ease-in-out infinite; flex-shrink: 0;
+  }
+
+  .logo-drop::after {
+    content: ''; width: 10px; height: 10px;
+    background: rgba(255,255,255,0.4); border-radius: 50%;
+    transform: rotate(30deg) translate(-3px,-3px);
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 4px 18px rgba(224,32,32,0.28); }
+    50%       { box-shadow: 0 4px 32px rgba(224,32,32,0.55); }
+  }
+
+  .header-tag {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--text-muted);
+    background: var(--red-light); padding: 5px 12px;
+    border-radius: 30px; border: 1px solid var(--red-mid);
+  }
+
+  /* ── PAGE ── */
+  .page { padding: 28px 18px 60px; max-width: 560px; margin: 0 auto; }
+
+  /* ── HERO BANNER ── */
+  .hero {
+    background: linear-gradient(135deg, #fff 0%, var(--red-light) 100%);
+    border: 1.5px solid var(--red-mid); border-radius: 22px;
+    padding: 28px 24px; margin-bottom: 24px;
+    position: relative; overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .hero::after {
+    content: '🩸'; position: absolute; top: 10px; right: 20px;
+    font-size: 72px; opacity: 0.07; pointer-events: none;
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif; font-size: 28px; font-weight: 900;
+    color: var(--text); letter-spacing: -0.02em; margin-bottom: 6px;
+  }
+
+  .hero p {
+    font-size: 15px; color: var(--text-sub); font-weight: 500; line-height: 1.6;
+  }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    font-family: 'Fraunces', serif; font-size: 20px; font-weight: 900;
+    color: var(--text); letter-spacing: -0.01em; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .section-title::after {
+    content: ''; flex: 1; height: 2px;
+    background: var(--red-mid); border-radius: 2px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--surface); border: 1.5px solid var(--border);
+    border-radius: var(--radius); padding: 22px; margin-bottom: 18px;
+    box-shadow: var(--shadow); transition: box-shadow 0.2s, border-color 0.2s;
+  }
+
+  .card:hover { border-color: var(--red-mid); box-shadow: var(--shadow-lg); }
+
+  /* ── FORM GROUPS ── */
+  .form-group { margin-bottom: 16px; }
+
+  .form-label {
+    display: flex; align-items: center; gap: 7px;
+    font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;
+    color: var(--text-sub); margin-bottom: 8px; font-weight: 700;
+  }
+
+  .form-label .hint {
+    font-size: 11px; text-transform: none; letter-spacing: 0;
+    color: var(--text-muted); font-weight: 500; margin-left: auto;
+  }
+
+  .form-input {
+    width: 100%; background: var(--surface2);
+    border: 1.5px solid var(--border); border-radius: 12px;
+    padding: 13px 16px; color: var(--text);
+    font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px;
+    font-weight: 500; outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .form-input:focus {
+    border-color: var(--red); box-shadow: 0 0 0 4px rgba(224,32,32,0.09);
+    background: var(--white);
+  }
+
+  .form-input::placeholder { color: var(--text-muted); }
+
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  /* ── PROGRESS BAR (for last donation days) ── */
+  .progress-wrap { margin-top: 8px; }
+
+  .progress-bg {
+    background: var(--red-light); border: 1px solid var(--red-mid);
+    border-radius: 6px; height: 7px; overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%; border-radius: 6px;
+    background: linear-gradient(90deg, var(--red-deep), var(--red));
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  .progress-fill.safe {
+    background: linear-gradient(90deg, #159e50, var(--green));
+  }
+
+  .progress-label {
+    display: flex; justify-content: space-between;
+    font-size: 11.5px; font-weight: 600; color: var(--text-muted);
+    margin-top: 5px;
+  }
+
+  /* ── CHECKBOX ITEMS ── */
+  .check-grid { display: flex; flex-direction: column; gap: 10px; }
+
+  .check-item {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--surface2); border: 1.5px solid var(--border);
+    border-radius: 12px; padding: 13px 16px; cursor: pointer;
+    transition: all 0.2s; user-select: none;
+  }
+
+  .check-item:hover { border-color: var(--red-mid); background: var(--red-light); }
+
+  .check-item.checked {
+    border-color: var(--red); background: var(--red-light);
+  }
+
+  .check-item input[type="checkbox"] { display: none; }
+
+  .custom-check {
+    width: 22px; height: 22px; border-radius: 6px;
+    border: 2px solid var(--border2); background: var(--white);
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s; font-size: 13px;
+  }
+
+  .check-item.checked .custom-check {
+    background: var(--red); border-color: var(--red); color: white;
+  }
+
+  .check-item .check-label { font-size: 15px; font-weight: 600; color: var(--text); }
+  .check-item .check-sub   { font-size: 12px; color: var(--text-muted); margin-top: 1px; font-weight: 500; }
+
+  .check-warn {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--red);
+    background: var(--red-light); border: 1px solid var(--red-mid);
+    padding: 2px 8px; border-radius: 4px; margin-left: auto; flex-shrink: 0;
+  }
+
+  /* ── BUTTON ── */
+  .btn-primary {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 16px; font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 17px; font-weight: 800; border: none; border-radius: 14px;
+    background: var(--red); color: white; cursor: pointer;
+    box-shadow: 0 6px 22px rgba(224,32,32,0.32);
+    transition: all 0.2s; letter-spacing: 0.01em;
+  }
+
+  .btn-primary:hover { background: var(--red-deep); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(224,32,32,0.45); }
+  .btn-primary:active { transform: translateY(0); }
+
+  /* ── RESULT BOX ── */
+  .result-card {
+    background: var(--surface); border: 1.5px solid var(--border);
+    border-radius: var(--radius); padding: 22px; margin-top: 18px;
+    box-shadow: var(--shadow); display: none;
+    animation: fadeIn 0.35s ease;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── VERDICT BANNER ── */
+  .verdict {
+    border-radius: 14px; padding: 20px 22px; margin-bottom: 18px;
+    display: flex; align-items: center; gap: 16px;
+  }
+
+  .verdict.eligible   { background: var(--green-bg); border: 1.5px solid var(--green-mid); }
+  .verdict.ineligible { background: var(--red-light);  border: 1.5px solid var(--red-mid); }
+
+  .verdict-icon { font-size: 38px; flex-shrink: 0; }
+
+  .verdict-text h3 {
+    font-family: 'Fraunces', serif; font-size: 22px; font-weight: 900;
+    letter-spacing: -0.01em;
+  }
+
+  .verdict.eligible   .verdict-text h3 { color: var(--green); }
+  .verdict.ineligible .verdict-text h3 { color: var(--red); }
+
+  .verdict-text p { font-size: 14px; font-weight: 500; margin-top: 3px; }
+  .verdict.eligible   .verdict-text p { color: #2a7a50; }
+  .verdict.ineligible .verdict-text p { color: var(--text-sub); }
+
+  /* ── RESULT ROWS ── */
+  .result-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 0; border-bottom: 1.5px solid var(--border);
+    font-size: 15px; font-weight: 600;
+  }
+
+  .result-row:last-child { border-bottom: none; }
+
+  .result-icon { font-size: 18px; flex-shrink: 0; }
+
+  .result-row.pass { color: var(--green); }
+  .result-row.fail { color: var(--red); }
+
+  .result-badge {
+    margin-left: auto; font-size: 11px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    padding: 3px 9px; border-radius: 5px; flex-shrink: 0;
+  }
+
+  .result-row.pass .result-badge { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-mid); }
+  .result-row.fail .result-badge { background: var(--red-light); color: var(--red);  border: 1px solid var(--red-mid); }
+
+  /* ── TIPS BOX ── */
+  .tips-card {
+    background: var(--amber-bg); border: 1.5px solid var(--amber-mid);
+    border-radius: var(--radius); padding: 18px 20px; margin-top: 16px;
+  }
+
+  .tips-title {
+    font-family: 'Fraunces', serif; font-size: 16px; font-weight: 900;
+    color: var(--amber); margin-bottom: 10px; letter-spacing: -0.01em;
+  }
+
+  .tip-item {
+    font-size: 14px; font-weight: 500; color: #7a5500;
+    padding: 5px 0; display: flex; align-items: flex-start; gap: 8px;
+    line-height: 1.5;
+  }
+
+  /* ── RESET BTN ── */
+  .btn-ghost {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 13px; font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px; font-weight: 700; border: 1.5px solid var(--border);
+    border-radius: 12px; background: var(--surface2);
+    color: var(--text-sub); cursor: pointer; margin-top: 12px; transition: all 0.2s;
+  }
+
+  .btn-ghost:hover { background: var(--red-light); border-color: var(--red-mid); color: var(--red); }
+
+  /* ── STEPS INDICATOR ── */
+  .steps {
+    display: flex; align-items: center; gap: 0;
+    margin-bottom: 24px;
+  }
+
+  .step {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--text-muted);
+  }
+
+  .step.active { color: var(--red); }
+  .step.done   { color: var(--green); }
+
+  .step-dot {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--border); display: flex; align-items: center;
+    justify-content: center; font-size: 12px; font-weight: 800;
+    color: var(--text-muted); flex-shrink: 0; transition: all 0.3s;
+  }
+
+  .step.active .step-dot { background: var(--red); color: white; box-shadow: 0 4px 12px rgba(224,32,32,0.3); }
+  .step.done   .step-dot { background: var(--green); color: white; }
+
+  .step-line { flex: 1; height: 2px; background: var(--border); margin: 0 6px; }
+  .step-line.done { background: var(--green); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo">
+    <div class="logo-drop"></div>
+    BLOODLINE
+  </div>
+  <div class="header-tag">Eligibility Check</div>
+</header>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>Can You Donate?</h1>
+    <p>Answer a few quick questions to find out if you're eligible to donate blood today. Takes less than a minute.</p>
+  </div>
+
+  <!-- STEPS -->
+  <div class="steps">
+    <div class="step active" id="step1">
+      <div class="step-dot">1</div>
+      <span>Basic Info</span>
+    </div>
+    <div class="step-line" id="line1"></div>
+    <div class="step" id="step2">
+      <div class="step-dot">2</div>
+      <span>Health</span>
+    </div>
+    <div class="step-line" id="line2"></div>
+    <div class="step" id="step3">
+      <div class="step-dot">3</div>
+      <span>Result</span>
+    </div>
+  </div>
+
+  <!-- FORM CARD -->
+  <div class="card">
+    <div class="section-title">Basic Information</div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label">
+          Age
+          <span class="hint">18–60 yrs</span>
+        </label>
+        <input class="form-input" type="number" id="age" placeholder="e.g. 25" min="1" max="100" oninput="updateProgress()">
+      </div>
+      <div class="form-group">
+        <label class="form-label">
+          Weight
+          <span class="hint">min 50 kg</span>
+        </label>
+        <input class="form-input" type="number" id="weight" placeholder="e.g. 65" min="1" oninput="updateProgress()">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">
+        Last Donation
+        <span class="hint">min 90 days ago</span>
+      </label>
+      <input class="form-input" type="number" id="lastDonation" placeholder="Days since last donation (0 = first time)" min="0" oninput="updateDonationBar()">
+      <div class="progress-wrap">
+        <div class="progress-bg">
+          <div class="progress-fill" id="donationBar"></div>
+        </div>
+        <div class="progress-label">
+          <span>0 days</span>
+          <span id="donationBarLabel" style="color:var(--text-muted);">Safe gap: 90+ days</span>
+          <span>90+ days</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEALTH CARD -->
+  <div class="card">
+    <div class="section-title">Health Conditions</div>
+    <p style="font-size:14px;color:var(--text-muted);font-weight:500;margin-bottom:16px;">Select any that apply to you right now.</p>
+
+    <div class="check-grid">
+
+      <label class="check-item" id="ci-disease" onclick="toggleCheck('disease','ci-disease')">
+        <input type="checkbox" id="disease">
+        <div class="custom-check" id="cc-disease"></div>
+        <div>
+          <div class="check-label">Serious disease</div>
+          <div class="check-sub">Diabetes, heart condition, cancer, etc.</div>
+        </div>
+        <span class="check-warn">Disqualifies</span>
+      </label>
+
+      <label class="check-item" id="ci-surgery" onclick="toggleCheck('surgery','ci-surgery')">
+        <input type="checkbox" id="surgery">
+        <div class="custom-check" id="cc-surgery"></div>
+        <div>
+          <div class="check-label">Recent surgery</div>
+          <div class="check-sub">Any surgery in the last 6 months</div>
+        </div>
+        <span class="check-warn">Wait 6 months</span>
+      </label>
+
+      <label class="check-item" id="ci-medication" onclick="toggleCheck('medication','ci-medication')">
+        <input type="checkbox" id="medication">
+        <div class="custom-check" id="cc-medication"></div>
+        <div>
+          <div class="check-label">Taking medication</div>
+          <div class="check-sub">Prescribed or over-the-counter drugs</div>
+        </div>
+        <span class="check-warn">Consult doctor</span>
+      </label>
+
+      <label class="check-item" id="ci-infection" onclick="toggleCheck('infection','ci-infection')">
+        <input type="checkbox" id="infection">
+        <div class="custom-check" id="cc-infection"></div>
+        <div>
+          <div class="check-label">Infection or fever</div>
+          <div class="check-sub">Cold, flu, or fever in the past 2 weeks</div>
+        </div>
+        <span class="check-warn">Wait to recover</span>
+      </label>
+
+    </div>
+  </div>
+
+  <!-- SUBMIT -->
+  <button class="btn-primary" id="checkBtn" onclick="checkEligibility()">
+    🩸 Check My Eligibility
+  </button>
+
+  <!-- RESULT -->
+  <div class="result-card" id="resultBox">
+
+    <div class="section-title">Your Result</div>
+
+    <div class="verdict" id="verdictBanner">
+      <div class="verdict-icon" id="verdictIcon">✅</div>
+      <div class="verdict-text">
+        <h3 id="verdictTitle">You are eligible!</h3>
+        <p id="verdictSub">All checks passed. You're good to donate.</p>
+      </div>
+    </div>
+
+    <div id="resultRows"></div>
+
+    <div class="tips-card" id="tipsBox" style="display:none;">
+      <div class="tips-title">💡 What to do next</div>
+      <div id="tipsList"></div>
+    </div>
+
+    <button class="btn-ghost" onclick="resetForm()">↺ Check Again</button>
+  </div>
+
+</div>
+
+<script>
+  // ── TOGGLE CHECKBOX ──
+  function toggleCheck(id, ciId) {
+    const cb = document.getElementById(id);
+    const ci = document.getElementById(ciId);
+    const cc = document.getElementById('cc-' + id);
+    cb.checked = !cb.checked;
+    ci.classList.toggle('checked', cb.checked);
+    cc.textContent = cb.checked ? '✓' : '';
+    updateSteps();
+  }
+
+  // ── DONATION BAR ──
+  function updateDonationBar() {
+    const days = parseInt(document.getElementById('lastDonation').value) || 0;
+    const pct  = Math.min((days / 90) * 100, 100);
+    const bar  = document.getElementById('donationBar');
+    const lbl  = document.getElementById('donationBarLabel');
+    bar.style.width = pct + '%';
+    if (days >= 90) {
+      bar.classList.add('safe');
+      lbl.style.color = 'var(--green)';
+      lbl.textContent = '✅ Safe to donate';
+    } else {
+      bar.classList.remove('safe');
+      lbl.style.color = 'var(--red)';
+      lbl.textContent = days > 0 ? `${90 - days} more days needed` : 'Safe gap: 90+ days';
+    }
+    updateSteps();
+  }
+
+  function updateProgress() { updateSteps(); }
+
+  function updateSteps() {
+    const age  = document.getElementById('age').value;
+    const wt   = document.getElementById('weight').value;
+    const days = document.getElementById('lastDonation').value;
+    const hasBasic = age && wt && days;
+
+    document.getElementById('step1').className = 'step ' + (hasBasic ? 'done' : 'active');
+    document.getElementById('line1').className = 'step-line ' + (hasBasic ? 'done' : '');
+    document.getElementById('step2').className = 'step ' + (hasBasic ? 'active' : '');
+  }
+
+  // ── ELIGIBILITY CHECK ──
+  function checkEligibility() {
+    const age          = parseInt(document.getElementById('age').value);
+    const weight       = parseInt(document.getElementById('weight').value);
+    const lastDonation = parseInt(document.getElementById('lastDonation').value);
+    const disease      = document.getElementById('disease').checked;
+    const surgery      = document.getElementById('surgery').checked;
+    const medication   = document.getElementById('medication').checked;
+    const infection    = document.getElementById('infection').checked;
+
+    // Validate
+    if (!age || !weight || isNaN(lastDonation)) {
+      document.getElementById('checkBtn').style.animation = 'shake 0.4s ease';
+      setTimeout(() => document.getElementById('checkBtn').style.animation = '', 400);
+      return;
+    }
+
+    let eligible = true;
+    const rows   = [];
+    const tips   = [];
+
+    // Age
+    if (age >= 18 && age <= 60) {
+      rows.push({ pass: true,  icon: '🎂', text: `Age ${age} — within eligible range (18–60)`,   badge: 'OK' });
+    } else {
+      rows.push({ pass: false, icon: '🎂', text: `Age ${age} — outside eligible range (18–60)`,  badge: 'Fail' });
+      tips.push('Donors must be between 18 and 60 years old.');
+      eligible = false;
+    }
+
+    // Weight
+    if (weight >= 50) {
+      rows.push({ pass: true,  icon: '⚖️', text: `Weight ${weight} kg — meets minimum (50 kg)`,   badge: 'OK' });
+    } else {
+      rows.push({ pass: false, icon: '⚖️', text: `Weight ${weight} kg — below minimum (50 kg)`,   badge: 'Fail' });
+      tips.push('Reach a minimum weight of 50 kg before donating.');
+      eligible = false;
+    }
+
+    // Last donation
+    if (lastDonation >= 90) {
+      rows.push({ pass: true,  icon: '📅', text: `${lastDonation} days since last donation — safe gap`,  badge: 'OK' });
+    } else {
+      rows.push({ pass: false, icon: '📅', text: `Only ${lastDonation} days since last donation — wait ${90 - lastDonation} more days`, badge: 'Wait' });
+      tips.push(`Wait ${90 - lastDonation} more days before donating again.`);
+      eligible = false;
+    }
+
+    // Checkboxes
+    const checks = [
+      { id: disease,    pass: !disease,    icon: '🏥', passText: 'No serious disease',         failText: 'Serious disease detected',            failBadge: 'See Doctor', tip: 'Consult your doctor before donating with a serious disease.' },
+      { id: surgery,    pass: !surgery,    icon: '🔪', passText: 'No recent surgery',           failText: 'Recent surgery — wait 6 months',      failBadge: 'Wait 6 mo', tip: 'Wait at least 6 months after any surgery.' },
+      { id: medication, pass: !medication, icon: '💊', passText: 'Not on medication',           failText: 'On medication — consult doctor',       failBadge: 'See Doctor', tip: 'Check with your doctor if your medication affects donation.' },
+      { id: infection,  pass: !infection,  icon: '🤒', passText: 'No recent infection or fever', failText: 'Recent infection — wait until recovered', failBadge: 'Wait', tip: 'Fully recover from any infection or fever before donating.' },
+    ];
+
+    checks.forEach(c => {
+      rows.push({
+        pass:  c.pass,
+        icon:  c.icon,
+        text:  c.pass ? c.passText : c.failText,
+        badge: c.pass ? 'OK' : c.failBadge
+      });
+      if (!c.pass) { tips.push(c.tip); eligible = false; }
+    });
+
+    // Render result rows
+    const rowsEl = document.getElementById('resultRows');
+    rowsEl.innerHTML = rows.map(r => `
+      <div class="result-row ${r.pass ? 'pass' : 'fail'}">
+        <span class="result-icon">${r.icon}</span>
+        <span>${r.text}</span>
+        <span class="result-badge">${r.badge}</span>
+      </div>`).join('');
+
+    // Verdict
+    const banner = document.getElementById('verdictBanner');
+    const icon   = document.getElementById('verdictIcon');
+    const title  = document.getElementById('verdictTitle');
+    const sub    = document.getElementById('verdictSub');
+
+    if (eligible) {
+      banner.className = 'verdict eligible';
+      icon.textContent  = '✅';
+      title.textContent = 'You are eligible to donate!';
+      sub.textContent   = 'All checks passed. Visit your nearest blood bank today.';
+    } else {
+      banner.className = 'verdict ineligible';
+      icon.textContent  = '❌';
+      title.textContent = 'Not eligible right now';
+      sub.textContent   = `${tips.length} issue${tips.length > 1 ? 's' : ''} found. See details below.`;
+    }
+
+    // Tips
+    if (tips.length) {
+      const tipsEl = document.getElementById('tipsList');
+      tipsEl.innerHTML = tips.map(t => `<div class="tip-item"><span>→</span><span>${t}</span></div>`).join('');
+      document.getElementById('tipsBox').style.display = 'block';
+    } else {
+      document.getElementById('tipsBox').style.display = 'none';
+    }
+
+    // Mark step 3 done
+    document.getElementById('step2').className = 'step done';
+    document.getElementById('line2').className = 'step-line done';
+    document.getElementById('step3').className = 'step done';
+
+    const box = document.getElementById('resultBox');
+    box.style.display = 'block';
+    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // ── RESET ──
+  function resetForm() {
+    ['age','weight','lastDonation'].forEach(id => document.getElementById(id).value = '');
+    ['disease','surgery','medication','infection'].forEach(id => {
+      document.getElementById(id).checked = false;
+      document.getElementById('ci-' + id).classList.remove('checked');
+      document.getElementById('cc-' + id).textContent = '';
+    });
+    document.getElementById('donationBar').style.width = '0%';
+    document.getElementById('donationBarLabel').textContent = 'Safe gap: 90+ days';
+    document.getElementById('donationBarLabel').style.color = 'var(--text-muted)';
+    document.getElementById('resultBox').style.display = 'none';
+    document.getElementById('tipsBox').style.display = 'none';
+
+    ['step1','step2','step3'].forEach((s,i) => {
+      document.getElementById(s).className = 'step ' + (i === 0 ? 'active' : '');
+    });
+    ['line1','line2'].forEach(l => document.getElementById(l).className = 'step-line');
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ── SHAKE ANIMATION ──
+  const style = document.createElement('style');
+  style.textContent = `@keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-6px)} 40%{transform:translateX(6px)} 60%{transform:translateX(-4px)} 80%{transform:translateX(4px)} }`;
+  document.head.appendChild(style);
+
+  // ── ENTER KEY NAVIGATION ──
+  const focusables = [
+    document.getElementById('age'),
+    document.getElementById('weight'),
+    document.getElementById('lastDonation'),
+    document.getElementById('checkBtn')
+  ];
+
+  focusables.forEach((el, idx) => {
+    el.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const next = focusables[idx + 1];
+        if (next) next.focus();
+        else checkEligibility();
+      }
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloodline | Staff Attendance</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-red: #ff3131;
+            --bg-light: #f8f9fa;
+            --glass: rgba(255, 255, 255, 0.95);
+            --present: #00b894;
+            --absent: #d63031;
+        }
+
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            background-color: var(--bg-light);
+            display: flex; flex-direction: column; align-items: center;
+            padding-bottom: 80px;
+        }
+
+        /* Branding */
+        .brand-container {
+            position: absolute; top: 30px; left: 40px;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .logo-mark {
+            width: 30px; height: 30px; background: var(--primary-red);
+            border-radius: 50% 50% 50% 10%; transform: rotate(-45deg);
+        }
+        .brand-text { font-size: 1.5rem; font-weight: 800; margin: 0; }
+        .brand-text span { color: var(--primary-red); }
+
+        /* Back Button */
+        .back-btn {
+            position: absolute; top: 35px; right: 40px;
+            text-decoration: none; color: #1a1a1a; font-weight: 700;
+            padding: 10px 20px; background: white; border-radius: 12px;
+            border: 1px solid #e2e8f0; transition: 0.3s;
+        }
+        .back-btn:hover { background: var(--primary-red); color: white; }
+
+        /* Header */
+        header { margin-top: 120px; text-align: center; margin-bottom: 50px; }
+        h1 {
+            font-size: 3rem; font-weight: 800;
+            text-transform: uppercase; letter-spacing: 8px;
+            margin: 0; color: #0f172a;
+        }
+
+        /* Staff List */
+        .staff-container {
+            width: 90%; max-width: 850px;
+            background: var(--glass); border-radius: 30px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .staff-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 22px 35px; border-bottom: 1px solid #f1f2f6;
+        }
+        .staff-row:last-child { border-bottom: none; }
+
+        .staff-name { font-weight: 700; font-size: 1.1rem; color: #1e293b; }
+        .staff-role { font-size: 0.75rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+
+        .check-btn {
+            background: #f1f5f9; border: none; padding: 12px 24px;
+            border-radius: 12px; font-weight: 700; cursor: pointer;
+            transition: 0.3s; color: #475569; font-size: 0.85rem;
+        }
+        .check-btn:hover { background: #e2e8f0; color: var(--primary-red); }
+
+        /* Modal Popup */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(8px);
+            display: none; justify-content: center; align-items: center; z-index: 1000;
+        }
+        .modal-content {
+            background: white; width: 90%; max-width: 420px;
+            border-radius: 30px; padding: 40px; position: relative;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+        }
+
+        .close-modal {
+            position: absolute; top: 20px; right: 20px;
+            background: #f1f5f9; border: none; width: 35px; height: 35px;
+            border-radius: 50%; cursor: pointer; font-size: 1.2rem;
+        }
+
+        .log-row {
+            display: flex; justify-content: space-between;
+            padding: 15px 0; border-bottom: 1px solid #f1f5f9;
+        }
+        .status-tag { font-weight: 800; font-size: 0.8rem; letter-spacing: 1px; }
+        .p-status { color: var(--present); }
+        .a-status { color: var(--absent); }
+
+    </style>
+</head>
+<body>
+
+    <div class="brand-container">
+        <div class="logo-mark"></div>
+        <h1 class="brand-text">blood<span>line</span></h1>
+    </div>
+
+    <a href="Blood_count.html" class="back-btn">← DASHBOARD</a>
+
+    <header>
+        <h1>Attendance</h1>
+    </header>
+
+    <div class="staff-container" id="staffList">
+        </div>
+
+    <div class="modal-overlay" id="attendanceModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">×</button>
+            <h2 id="modalStaffName" style="margin: 0; font-size: 1.5rem; letter-spacing: -0.5px;">Staff Name</h2>
+            <p id="modalStaffRole" style="color: #64748b; font-size: 0.8rem; text-transform: uppercase; margin-bottom: 30px;">Role</p>
+            
+            <div id="attendanceLogs">
+                </div>
+        </div>
+    </div>
+
+    <script>
+        const staffData = [
+            { name: "Dr. Shalini Joshi", role: "Head Pathologist", logs: [{d:"29 April", s:"P"}, {d:"28 April", s:"P"}, {d:"27 April", s:"A"}] },
+            { name: "Suresh Mehra", role: "Lab Technician", logs: [{d:"29 April", s:"P"}, {d:"28 April", s:"A"}, {d:"27 April", s:"P"}] },
+            { name: "Priya Sharma", role: "Records Manager", logs: [{d:"29 April", s:"A"}, {d:"28 April", s:"P"}, {d:"27 April", s:"P"}] },
+            { name: "Vikram Malhotra", role: "Medical Officer", logs: [{d:"29 April", s:"P"}, {d:"28 April", s:"P"}, {d:"27 April", s:"P"}] },
+            { name: "Anjali Gupta", role: "Nurse Coordinator", logs: [{d:"29 April", s:"P"}, {d:"28 April", s:"A"}, {d:"27 April", s:"A"}] },
+            { name: "Rohan Varma", role: "Storage Specialist", logs: [{d:"29 April", s:"P"}, {d:"28 April", s:"P"}, {d:"27 April", s:"P"}] },
+            { name: "Sanya Iyer", role: "Quality Control", logs: [{d:"29 April", s:"A"}, {d:"28 April", s:"P"}, {d:"27 April", s:"A"}] }
+        ];
+
+        const listDiv = document.getElementById('staffList');
+
+        staffData.forEach((staff, index) => {
+            listDiv.innerHTML += `
+                <div class="staff-row">
+                    <div>
+                        <div class="staff-name">${staff.name}</div>
+                        <div class="staff-role">${staff.role}</div>
+                    </div>
+                    <button class="check-btn" onclick="openModal(${index})">Check Attendance</button>
+                </div>
+            `;
+        });
+
+        function openModal(index) {
+            const staff = staffData[index];
+            document.getElementById('modalStaffName').innerText = staff.name;
+            document.getElementById('modalStaffRole').innerText = staff.role;
+            
+            let logHtml = '';
+            staff.logs.forEach(log => {
+                const statusText = log.s === 'P' ? 'PRESENT' : 'ABSENT';
+                const statusClass = log.s === 'P' ? 'p-status' : 'a-status';
+                logHtml += `
+                    <div class="log-row">
+                        <span>${log.d} 2026</span>
+                        <span class="status-tag ${statusClass}">${statusText}</span>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('attendanceLogs').innerHTML = logHtml;
+            document.getElementById('attendanceModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('attendanceModal').style.display = 'none';
+        }
+
+        window.onclick = function(e) {
+            if (e.target == document.getElementById('attendanceModal')) closeModal();
+        }
+    </script>
+
+</body>
+</html>
